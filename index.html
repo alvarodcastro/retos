@@ -37,6 +37,8 @@ footer{color:#d3b3ae;font-size:16px;padding-block:28px 56px!important}
 <section class="b"><h2>En cartel</h2>
 <a class="reto" href="retos/tercer-aviso/"><img src="retos/tercer-aviso/cartel.svg" alt="" width="1200" height="640"><div><h3>El tercer aviso</h3><small>Dos personas, 60-90 minutos</small><p>Noche de estreno en el Teatro Vespertino. La primera bailarina no sale a saludar y alguien ha tocado el servidor. Cada agente ve la mitad de las pruebas: habladlo todo, pero no enseñéis la pantalla.</p><b>Jugar</b></div></a>
 <a class="reto" href="retos/tren-lucero/"><img src="retos/tren-lucero/cartel.svg" alt="" width="1200" height="640"><div><h3>El Lucero no efectúa parada</h3><small>Dos personas, 60-90 minutos</small><p>Último sábado de octubre. El expreso nocturno Lucero sale de Puerto Alar con un baúl precintado en el furgón. Dentro viaja la Capa de las Mil Estrellas, la prenda más famosa del teatro de variedades, camino del Museo del Traje.</p><b>Jugar</b></div></a>
+<a class="reto" href="retos/cinco-minutos-a-oscuras/"><img src="retos/cinco-minutos-a-oscuras/cartel.svg" alt="" width="1200" height="640"><div><h3>Cinco minutos a oscuras</h3><small>Dos personas, 60-90 minutos</small><p>Martes, 17 de noviembre de 2026. Tras 115 años de ausencia vuelve el cometa Ferrán, y el observatorio de Peñalucera lo celebra con caldo, discursos y una joya: la placa 217, una fotografía en cristal de 1911. Dicen que demuestra que quien descubrió el cometa no fue el ilustre don Leandro Ferrán, sino Remedios Alba, la mujer que le hacía los cálculos y, de paso, la cena.</p><b>Jugar</b></div></a>
+<a class="reto" href="retos/el-clavo-vacio/"><img src="retos/el-clavo-vacio/cartel.svg" alt="" width="1200" height="640"><div><h3>El clavo vacío</h3><small>Dos personas, 60-90 minutos</small><p>Sábado de gala en el Museo Valdeluz. En la Sala 4, bajo un paño de terciopelo, espera La lectora, la obra maestra de don Evaristo Montalbán. A las doce menos cuarto se descubrirá ante doscientos invitados y un número indeterminado de croquetas.</p><b>Jugar</b></div></a>
 <p>Esta web está en pruebas. Habrá más retos.</p></section>
 <section class="b"><h2>Cómo funciona</h2><ol>
 <li><b>Crea una sala</b>Elige un reto y manda la invitación a la otra persona.</li>
@@ -46,7 +48,7 @@ footer{color:#d3b3ae;font-size:16px;padding-block:28px 56px!important}
 <footer class="b">Gratis, sin cuentas ni seguimiento. Las partidas se guardan solo en tu navegador.</footer>
 <script>
 { // partidas guardadas en este navegador
-  const retos = {"tercer-aviso":"El tercer aviso","tren-lucero":"El Lucero no efectúa parada"}, l = [];
+  const retos = {"tercer-aviso":"El tercer aviso","tren-lucero":"El Lucero no efectúa parada","cinco-minutos-a-oscuras":"Cinco minutos a oscuras","el-clavo-vacio":"El clavo vacío"}, l = [];
   try { for (const k of Object.keys(localStorage)) { const m = /^misterio:([^:]+):([A-Z]+-\d{4}):(cifra|compas)$/.exec(k); if (m && retos[m[1]]) { const e = JSON.parse(localStorage.getItem(k)); if (!e.otro) l.push({ id: m[1], s: m[2], t: e.t || 0 }); } } } catch {}
   l.sort((a, b) => b.t - a.t).filter((x, i) => l.findIndex(y => y.id === x.id && y.s === x.s) === i).slice(0, 5).forEach(x => {
     const d = document.createElement('div'), s = document.createElement('span'), a = document.createElement('a'); d.className = 'p';
