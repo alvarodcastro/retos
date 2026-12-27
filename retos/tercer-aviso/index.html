@@ -11,7 +11,7 @@
 <link rel="icon" href="../../icono.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../../fuentes/fuentes.css">
 <style>
-:root{color-scheme:dark;--noche:#160911;--sala:#220e1b;--palco:#32162a;--linea:#5b2f42;--tinta:#f8e9dd;--suave:#d3b3ae;--telon:#a3193f;--ac:#ffb3a3;--ac2:#5b1a2c;--ti:'Yeseva One','Bodoni 72',Didot,Georgia,serif;--tx:'Alegreya Sans','Gill Sans',Optima,'Segoe UI',sans-serif;--mo:'DM Mono',ui-monospace,Menlo,Consolas,monospace}
+:root{color-scheme:dark;--noche:#160911;--sala:#220e1b;--palco:#32162a;--linea:#5b2f42;--tinta:#f8e9dd;--suave:#d3b3ae;--telon:#a3193f;--plano:#2a1020;--mueble:#6a3346;--zona:#3f1a30;--puerta:#a35a3e;--luz:#8a6a4a;--retrato:#2c1220;--foco:#5a2338;--aura:#7b3348;--ac:#ffb3a3;--ac2:#5b1a2c;--ti:'Yeseva One','Bodoni 72',Didot,Georgia,serif;--tx:'Alegreya Sans','Gill Sans',Optima,'Segoe UI',sans-serif;--mo:'DM Mono',ui-monospace,Menlo,Consolas,monospace}
 body[data-agente=cifra]{--ac:#7fe0cb;--ac2:#123b3a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;-webkit-text-size-adjust:100%}
@@ -383,7 +383,7 @@ const Nucleo = (() => {
       bufanda: '<path d="M32 76c9 6 23 6 32 0l4 9c-12 7-28 7-40 0z" fill="#e8d3bf"/><path d="M58 84l12 22-10 4-8-24z" fill="#cdb39d"/>',
       cascos: '<path d="M27 50C24 10 72 10 69 50" fill="none" stroke="#0f0a12" stroke-width="4"/><rect x="22" y="44" width="8" height="15" rx="4" fill="#0f0a12"/><rect x="66" y="44" width="8" height="15" rx="4" fill="#0f0a12"/>',
     }[a] || '';
-    return `<svg class="retrato" viewBox="0 0 96 112" aria-hidden="true"><path d="M0 0h96v112H0z" fill="#2c1220"/><path d="M48-6L4 112h88z" fill="#5a2338"/><ellipse cx="48" cy="54" rx="37" ry="46" fill="#7b3348"/>${tras}<path d="M10 112c1-20 15-27 38-27s37 7 38 27z" fill="${ropa}"/><path d="M48 85c23 0 37 7 38 27H58z" fill="#000" opacity=".2"/><path d="M40 68h16v17c-4 6-12 6-16 0z" fill="${piel}"/><path d="M40 74c5 5 11 5 16 0v5c-5 4-11 4-16 0z" fill="#000" opacity=".2"/><ellipse cx="48" cy="50" rx="20" ry="25" fill="${piel}"/><path d="M52 25.500c11 2 16 12 16 24.500S60 74 50 75c8-8 10-34 2-49.500z" fill="#000" opacity=".13"/><g fill="#1a0d14"><circle cx="39" cy="50" r="2.100"/><circle cx="57" cy="50" r="2.100"/></g><path d="M34 44c3-2 6-2 9-1M53 43c3-1 6-1 9 1" stroke="${p === 'calvo' ? '#1a0d14' : pelo}" stroke-width="2" fill="none"/><path d="M48 51l-2 7h3" stroke="#000" stroke-opacity=".35" stroke-width="1.500" fill="none"/><path d="M43 66c3 2 7 2 10 0" stroke="#7a2a2e" stroke-width="2" fill="none"/>${a === 'sombrero' ? '' : delante}${acc}</svg>`;
+    return `<svg class="retrato" viewBox="0 0 96 112" aria-hidden="true"><path d="M0 0h96v112H0z" fill="var(--retrato)"/><path d="M48-6L4 112h88z" fill="var(--foco)"/><ellipse cx="48" cy="54" rx="37" ry="46" fill="var(--aura)"/>${tras}<path d="M10 112c1-20 15-27 38-27s37 7 38 27z" fill="${ropa}"/><path d="M48 85c23 0 37 7 38 27H58z" fill="#000" opacity=".2"/><path d="M40 68h16v17c-4 6-12 6-16 0z" fill="${piel}"/><path d="M40 74c5 5 11 5 16 0v5c-5 4-11 4-16 0z" fill="#000" opacity=".2"/><ellipse cx="48" cy="50" rx="20" ry="25" fill="${piel}"/><path d="M52 25.500c11 2 16 12 16 24.500S60 74 50 75c8-8 10-34 2-49.500z" fill="#000" opacity=".13"/><g fill="#1a0d14"><circle cx="39" cy="50" r="2.100"/><circle cx="57" cy="50" r="2.100"/></g><path d="M34 44c3-2 6-2 9-1M53 43c3-1 6-1 9 1" stroke="${p === 'calvo' ? '#1a0d14' : pelo}" stroke-width="2" fill="none"/><path d="M48 51l-2 7h3" stroke="#000" stroke-opacity=".35" stroke-width="1.500" fill="none"/><path d="M43 66c3 2 7 2 10 0" stroke="#7a2a2e" stroke-width="2" fill="none"/>${a === 'sombrero' ? '' : delante}${acc}</svg>`;
   }
   const ESCENARIO = `<svg class="escenario" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b0a18"/><stop offset="1" stop-color="#4a1730"/></linearGradient>
@@ -407,7 +407,8 @@ const Nucleo = (() => {
   };
 
   /* ================= ambiente: cada caso puede traer su escena, sus colores y sus frases ================= */
-  const AMB = D.ambiente || {}, TELON = AMB.telon ?? !AMB.svg, FR = { quien: '¿Quién eres esta noche?', entrar: 'Entrar en el teatro', abrir: 'Levantar el telón del capítulo', fin: 'Se acabaron los ensayos', publico: 'Público', ...AMB.frases };
+  const AMB = D.ambiente || {}, TELON = AMB.telon ?? !AMB.svg, FR = { quien: '¿Quién eres esta noche?', entrar: 'Entrar en el teatro', abrir: 'Levantar el telón del capítulo', fin: 'Se acabaron los ensayos', publico: 'Público', saludo: 'Fin. Puedes saludar.', ...AMB.frases };
+  Object.assign(NOMBRE, AMB.rotulos);
   for (const [k, v] of Object.entries(AMB.colores || {})) if (color(v)) document.documentElement.style.setProperty('--' + k, v);
 
   /* ================= estado ================= */
@@ -665,11 +666,11 @@ const Nucleo = (() => {
   const RUTA = ['#ffb3a3', '#7fe0cb', '#f3d9a4', '#c9a4ff'];
   function planoSVG(p) {
     const u = 60, m = p.rejilla ? 26 : 8, W = p.columnas * u, H = p.filas * u, pub = p.publico || 'abajo', ab = pub === 'abajo' ? 30 : 0, ar = pub === 'arriba' ? 30 : 0, c = q => (q + .5) * u;
-    let s = `<rect width="${W}" height="${H}" fill="#2a1020" stroke="#a8707c" stroke-width="2"/>`;
-    for (let i = 1; i < p.columnas; i++) s += `<path d="M${i * u} 0V${H}" stroke="#5b2f42"/>`; for (let i = 1; i < p.filas; i++) s += `<path d="M0 ${i * u}H${W}" stroke="#5b2f42"/>`;
+    let s = `<rect width="${W}" height="${H}" fill="var(--plano)" stroke="var(--suave)" stroke-width="2"/>`;
+    for (let i = 1; i < p.columnas; i++) s += `<path d="M${i * u} 0V${H}" stroke="var(--linea)"/>`; for (let i = 1; i < p.filas; i++) s += `<path d="M0 ${i * u}H${W}" stroke="var(--linea)"/>`;
     if (p.rejilla) { for (let i = 0; i < p.columnas; i++) s += `<text x="${c(i)}" y="-8">${String.fromCharCode(65 + i)}</text>`; for (let i = 0; i < p.filas; i++) s += `<text x="-13" y="${c(i) + 5}">${i + 1}</text>`; }
     const parte = (t, max) => { const l = ['']; for (const w of String(t).split(' ')) { if ((l.at(-1) + ' ' + w).trim().length > max && l.at(-1)) l.push(w); else l[l.length - 1] = (l.at(-1) + ' ' + w).trim(); } return l; };
-    for (const e of p.elementos || []) { const f = { mueble: '#6a3346', zona: '#3f1a30', puerta: '#a35a3e', luz: '#8a6a4a' }[e.clase] || '#6a3346', l = parte(e.texto, Math.max(5, Math.floor(e.w * u / 7.4))), x = e.x * u, y = e.y * u;
+    for (const e of p.elementos || []) { const f = `var(--${['zona', 'puerta', 'luz'].includes(e.clase) ? e.clase : 'mueble'})`, l = parte(e.texto, Math.max(5, Math.floor(e.w * u / 7.4))), x = e.x * u, y = e.y * u;
       s += `<rect x="${x + 3}" y="${y + 3}" width="${e.w * u - 6}" height="${e.h * u - 6}" rx="5" fill="${f}"/>` + l.map((t, i) => `<text class="el" x="${x + e.w * u / 2}" y="${y + e.h * u / 2 + 5 + (i - (l.length - 1) / 2) * 14}">${esc(t)}</text>`).join(''); }
     (p.rutas || []).forEach((r, i) => { const k = RUTA[i % 4], d = (i - ((p.rutas.length - 1) / 2)) * 7, q = r.puntos.map(([x, y]) => `${c(x) + d},${c(y) + d}`), a = r.puntos.at(-2) || r.puntos[0], b = r.puntos.at(-1), g = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, z = r.puntos[0];
       s += `<polyline points="${q.join(' ')}" fill="none" stroke="${k}" stroke-width="4" stroke-linejoin="round"/><circle cx="${c(z[0]) + d}" cy="${c(z[1]) + d}" r="6" fill="${k}"/><path transform="translate(${c(b[0]) + d} ${c(b[1]) + d}) rotate(${g})" d="M10 0L-6-8V8z" fill="${k}"/>`; });
@@ -692,7 +693,7 @@ const Nucleo = (() => {
   }
   function ensayo(p) {
     let i = -1, t; const z = h('div.ens'), d = dialogo(p.titulo, z); d.classList.add('grande'); d.addEventListener('close', () => clearTimeout(t));
-    const da = () => { clearTimeout(t); if (i >= p.pasos.length) { z.replaceChildren(h('p.gran', 'Fin. Puedes saludar.'), h('button.pri', { type: 'button', onclick: () => { i = -1; da(); } }, 'Repetir')); return; }
+    const da = () => { clearTimeout(t); if (i >= p.pasos.length) { z.replaceChildren(h('p.gran', FR.saludo), h('button.pri', { type: 'button', onclick: () => { i = -1; da(); } }, 'Repetir')); return; }
       const s = p.pasos[i], seg = i < 0 ? 5 : s.segundos || 4;
       z.replaceChildren(h('small', i < 0 ? 'Deja el dispositivo donde lo veas' : `Paso ${i + 1} de ${p.pasos.length}`), i >= 0 && s.simbolo ? h('span', { html: icono(s.simbolo) }) : '', h('p.gran', i < 0 ? 'Preparados…' : sp(s.texto)), h('i.cuenta', { style: `animation-duration:${seg}s` }), h('div.fila.entre', h('button', { type: 'button', onclick: () => { i = Math.max(0, i - 1); da(); } }, '‹ Antes'), h('button', { type: 'button', onclick: () => { i++; da(); } }, 'Después ›')));
       t = setTimeout(() => { i++; da(); }, seg * 1000); }; da();
