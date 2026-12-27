@@ -22,7 +22,7 @@ a{color:#ffb3a3}:focus-visible{outline:3px solid #ffb3a3;outline-offset:3px}
 .rotulo h1{font-size:clamp(42px,9vw,84px)}.rotulo p{margin-block:10px 0;font-size:clamp(18px,2.4vw,23px)}
 .b{padding:36px 20px 8px}.b h2{font-size:clamp(26px,4vw,36px);margin-bottom:16px}
 .reto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:#32162a;border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;margin-bottom:20px}
-.reto img{display:block;width:100%;height:100%;min-height:230px;max-height:380px;object-fit:cover}.reto div{padding:24px}.reto h3{font-size:clamp(28px,4vw,40px)}
+.reto img{display:block;width:100%;height:100%;min-height:230px;object-fit:cover}.reto div{padding:24px}.reto h3{font-size:clamp(28px,4vw,40px)}
 .reto small{display:block;color:#d3b3ae;font-size:16px;margin-top:6px}.reto b{display:inline-block;margin-top:6px;padding:11px 22px;border-radius:8px;background:#ffb3a3;color:#1b0a14}.reto:hover b{background:#ffd0c5}
 ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 32px;padding:0;margin:0;list-style:none}li b{display:block;font:400 21px/1.2 var(--ti);margin-bottom:4px}
 .p{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #5b2f42}.p span{color:#d3b3ae}.p a{padding:10px 0}
@@ -36,7 +36,8 @@ footer{color:#d3b3ae;font-size:16px;padding-block:28px 56px!important}
 <section class="b" id="mias" hidden><h2>Seguir donde lo dejasteis</h2><div id="lista"></div></section>
 <section class="b"><h2>En cartel</h2>
 <a class="reto" href="retos/tercer-aviso/"><img src="retos/tercer-aviso/cartel.svg" alt="" width="1200" height="640"><div><h3>El tercer aviso</h3><small>Dos personas, 60-90 minutos</small><p>Noche de estreno en el Teatro Vespertino. La primera bailarina no sale a saludar y alguien ha tocado el servidor. Cada agente ve la mitad de las pruebas: habladlo todo, pero no enseñéis la pantalla.</p><b>Jugar</b></div></a>
-<p>Estamos probando la primera función. Habrá más retos.</p></section>
+<a class="reto" href="retos/tren-lucero/"><img src="retos/tren-lucero/cartel.svg" alt="" width="1200" height="640"><div><h3>El Lucero no efectúa parada</h3><small>Dos personas, 60-90 minutos</small><p>Último sábado de octubre. El expreso nocturno Lucero sale de Puerto Alar con un baúl precintado en el furgón. Dentro viaja la Capa de las Mil Estrellas, la prenda más famosa del teatro de variedades, camino del Museo del Traje.</p><b>Jugar</b></div></a>
+<p>Esta web está en pruebas. Habrá más retos.</p></section>
 <section class="b"><h2>Cómo funciona</h2><ol>
 <li><b>Crea una sala</b>Elige un reto y manda la invitación a la otra persona.</li>
 <li><b>Repartíos los papeles</b>Cada uno ve pruebas distintas. No enseñéis la pantalla.</li>
@@ -45,7 +46,7 @@ footer{color:#d3b3ae;font-size:16px;padding-block:28px 56px!important}
 <footer class="b">Gratis, sin cuentas ni seguimiento. Las partidas se guardan solo en tu navegador.</footer>
 <script>
 { // partidas guardadas en este navegador
-  const retos = {"tercer-aviso":"El tercer aviso"}, l = [];
+  const retos = {"tercer-aviso":"El tercer aviso","tren-lucero":"El Lucero no efectúa parada"}, l = [];
   try { for (const k of Object.keys(localStorage)) { const m = /^misterio:([^:]+):([A-Z]+-\d{4}):(cifra|compas)$/.exec(k); if (m && retos[m[1]]) { const e = JSON.parse(localStorage.getItem(k)); if (!e.otro) l.push({ id: m[1], s: m[2], t: e.t || 0 }); } } } catch {}
   l.sort((a, b) => b.t - a.t).filter((x, i) => l.findIndex(y => y.id === x.id && y.s === x.s) === i).slice(0, 5).forEach(x => {
     const d = document.createElement('div'), s = document.createElement('span'), a = document.createElement('a'); d.className = 'p';
