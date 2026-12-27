@@ -1,5 +1,8 @@
-# Retos
+# Función doble
 
-Retos cooperativos de misterio en español, para resolver en grupo y cada persona en su dispositivo.
+Retos cooperativos para dos personas, cada una en su pantalla. Web estática, sin servidor.
 
-Web estática pensada para GitHub Pages. Versión experimental.
+- `index.html`: portada con los retos.
+- `retos/<reto>/index.html`: un reto por carpeta. El contenido va cifrado a propósito, para no destriparlo.
+
+Estos archivos se generan; no se editan a mano.

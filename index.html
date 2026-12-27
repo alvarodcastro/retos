@@ -1,13 +1,57 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<title>Función doble</title>
+<meta name="description" content="Retos cooperativos de misterio para dos personas, cada una en su pantalla. Gratis, en español y sin registro.">
+<meta property="og:title" content="Función doble">
+<meta property="og:description" content="Retos cooperativos de misterio para dos personas, cada una en su pantalla.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Retos</title>
+<meta name="theme-color" content="#160911">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fuentes/fuentes.css">
+<style>
+:root{color-scheme:dark;--ti:'Yeseva One','Bodoni 72',Didot,Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#160911;color:#f8e9dd;font:18px/1.5 'Alegreya Sans','Gill Sans',Optima,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--ti);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+a{color:#ffb3a3}:focus-visible{outline:3px solid #ffb3a3;outline-offset:3px}
+.duo{display:grid;grid-template-columns:1fr 1fr;height:min(46vh,440px);min-height:240px}
+.duo svg{display:block;width:100%;height:100%}.duo>*{overflow:hidden}
+.rotulo{background:#a3193f;padding:28px 20px 32px}.rotulo>*{max-width:1060px;margin-inline:auto}.b{max-width:1100px;margin-inline:auto}
+.rotulo h1{font-size:clamp(42px,9vw,84px)}.rotulo p{margin-block:10px 0;font-size:clamp(18px,2.4vw,23px)}
+.b{padding:36px 20px 8px}.b h2{font-size:clamp(26px,4vw,36px);margin-bottom:16px}
+.reto{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));background:#32162a;border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;margin-bottom:20px}
+.reto img{display:block;width:100%;height:100%;min-height:230px;max-height:380px;object-fit:cover}.reto div{padding:24px}.reto h3{font-size:clamp(28px,4vw,40px)}
+.reto small{display:block;color:#d3b3ae;font-size:16px;margin-top:6px}.reto b{display:inline-block;margin-top:6px;padding:11px 22px;border-radius:8px;background:#ffb3a3;color:#1b0a14}.reto:hover b{background:#ffd0c5}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px 32px;padding:0;margin:0;list-style:none}li b{display:block;font:400 21px/1.2 var(--ti);margin-bottom:4px}
+.p{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #5b2f42}.p span{color:#d3b3ae}.p a{padding:10px 0}
+footer{color:#d3b3ae;font-size:16px;padding-block:28px 56px!important}
+</style>
 </head>
 <body>
-<h1>Retos</h1>
-<p>En preparación. Vuelve en un rato.</p>
+<header><div class="duo" aria-hidden="true"><div><svg viewBox="0 0 160 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h160v130H0z" fill="#123b3a"/><path d="M80-10L10 130h140z" fill="#1d5a55"/><path d="M58 28c-4 10-4 30 2 42h40c6-12 6-32 2-42-10-14-34-14-44 0z" fill="#1a1016"/><ellipse cx="80" cy="50" rx="19" ry="24" fill="#d9a582"/><path d="M60 46c0-22 40-26 40 0-8-10-22-6-30-10-3 4-7 5-10 10z" fill="#1a1016"/><g fill="none" stroke="#0e1a1a" stroke-width="2.500"><rect x="64" y="46" width="13" height="10" rx="3"/><rect x="83" y="46" width="13" height="10" rx="3"/><path d="M77 50h6"/></g><path d="M74 65c4 2 8 2 12 0" stroke="#7a2a2e" stroke-width="2" fill="none"/><path d="M28 130c2-34 24-46 52-46s50 12 52 46z" fill="#0f2524"/><path d="M62 84c6 12 30 12 36 0l6 6c-8 18-40 18-48 0z" fill="#1c4442"/><path d="M44 100h72v30H44z" fill="#0a1615"/><path d="M48 104h64v26H48z" fill="#7fe0cb"/><path d="M54 111h22M54 118h38M54 125h16" stroke="#12443e" stroke-width="3"/></svg></div><div><svg viewBox="0 0 160 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 0h160v130H0z" fill="#5b1a2c"/><path d="M80-10L10 130h140z" fill="#862c40"/><circle cx="80" cy="16" r="11" fill="#2a1216"/><path d="M34 6c-10 26 2 62 30 82l6-8C48 64 40 34 44 8zM126 6c10 26-2 62-30 82l-6-8c22-16 30-46 26-72z" fill="#e2ab88"/><path d="M73 66h14v20H73z" fill="#d09874"/><ellipse cx="80" cy="48" rx="18" ry="23" fill="#e7b08d"/><path d="M61 48c-2-32 40-32 38 0-4-12-10-17-19-18-9 1-15 6-19 18z" fill="#2a1216"/><path d="M69 48c3 2 6 2 8 0M83 48c3 2 6 2 8 0" stroke="#2a1216" stroke-width="2" fill="none"/><path d="M75 61c3 2 7 2 10 0" stroke="#a02c3c" stroke-width="2.500" fill="none"/><path d="M56 130c0-20 4-36 8-46 8 8 24 8 32 0 4 10 8 26 8 46z" fill="#ffb3a3"/><path d="M80 90c8 0 13-2 16-6 4 10 8 26 8 46H88z" fill="#d97a74"/></svg></div></div>
+<div class="rotulo"><h1>Función doble</h1><p>Retos de misterio para dos personas, cada una en su pantalla.</p></div></header>
+<main>
+<section class="b" id="mias" hidden><h2>Seguir donde lo dejasteis</h2><div id="lista"></div></section>
+<section class="b"><h2>En cartel</h2>
+<a class="reto" href="retos/tercer-aviso/"><img src="retos/tercer-aviso/cartel.svg" alt="" width="1200" height="640"><div><h3>El tercer aviso</h3><small>Dos personas, 60-90 minutos</small><p>Noche de estreno en el Teatro Vespertino. La primera bailarina no sale a saludar y alguien ha tocado el servidor. Cada agente ve la mitad de las pruebas: habladlo todo, pero no enseñéis la pantalla.</p><b>Jugar</b></div></a>
+<p>Estamos probando la primera función. Habrá más retos.</p></section>
+<section class="b"><h2>Cómo funciona</h2><ol>
+<li><b>Crea una sala</b>Elige un reto y manda la invitación a la otra persona.</li>
+<li><b>Repartíos los papeles</b>Cada uno ve pruebas distintas. No enseñéis la pantalla.</li>
+<li><b>Hablad</b>Los códigos que os decís en voz alta abren el siguiente enigma.</li></ol></section>
+</main>
+<footer class="b">Gratis, sin cuentas ni seguimiento. Las partidas se guardan solo en tu navegador.</footer>
+<script>
+{ // partidas guardadas en este navegador
+  const retos = {"tercer-aviso":"El tercer aviso"}, l = [];
+  try { for (const k of Object.keys(localStorage)) { const m = /^misterio:([^:]+):([A-Z]+-\d{4}):(cifra|compas)$/.exec(k); if (m && retos[m[1]]) { const e = JSON.parse(localStorage.getItem(k)); if (!e.otro) l.push({ id: m[1], s: m[2], t: e.t || 0 }); } } } catch {}
+  l.sort((a, b) => b.t - a.t).filter((x, i) => l.findIndex(y => y.id === x.id && y.s === x.s) === i).slice(0, 5).forEach(x => {
+    const d = document.createElement('div'), s = document.createElement('span'), a = document.createElement('a'); d.className = 'p';
+    s.textContent = retos[x.id] + ', sala ' + x.s; a.textContent = 'Seguir'; a.href = 'retos/' + x.id + '/?sala=' + x.s; d.append(s, a); document.getElementById('lista').append(d); document.getElementById('mias').hidden = false;
+  });
+}
+</script>
 </body>
 </html>
